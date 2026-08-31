@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-text;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(201, 162, 75, 0.22);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .chip {
+    @apply inline-flex items-center gap-1.5 text-[.8rem] font-semibold text-text-secondary;
+  }
+  .chip .swatch {
+    @apply w-[7px] h-[7px] rounded-full flex-shrink-0;
+  }
+  .chip[data-cat="Berita"] .swatch { background: theme('colors.c-berita'); }
+  .chip[data-cat="Motorsport"] .swatch { background: theme('colors.c-motorsport'); }
+  .chip[data-cat="Gaya Hidup"] .swatch { background: theme('colors.c-gayahidup'); }
+  .chip[data-cat="Sastra"] .swatch { background: theme('colors.c-sastra'); }
+  .chip[data-cat="Jurnalistik"] .swatch { background: theme('colors.c-jurnalistik'); }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-[.92rem] font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-accent text-[#161513] hover:bg-accent-bright;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-text border border-border hover:bg-card hover:border-text-tertiary;
+  }
+  .btn-danger {
+    @apply bg-transparent text-danger hover:bg-danger/10;
+  }
+
+  .field-input {
+    @apply w-full bg-bg-raised border border-border rounded-[3px] px-3 py-2.5 text-[.92rem] text-text outline-none transition-colors focus:border-accent;
+  }
+
+  .live-dot {
+    @apply w-[7px] h-[7px] rounded-full bg-green relative inline-block;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    background: theme('colors.green');
+    opacity: 0.5;
+    animation: pulseDot 1.8s ease-out infinite;
+  }
+  @keyframes pulseDot {
+    0% { transform: scale(0.5); opacity: 0.55; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+}
